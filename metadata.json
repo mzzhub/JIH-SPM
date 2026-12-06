@@ -1,0 +1,6 @@
+{
+  "name": "ശാന്തപുരം ഏരിയ സമ്മേളനം — പ്രൊഫൈൽ പോസ്റ്റർ",
+  "description": "ജമാഅത്തെ ഇസ്‌ലാമി ഹിന്ദ് ശാന്തപുരം ഏരിയ സമ്മേളനം (2026 ഡിസംബർ 12) പ്രൊഫൈൽ പോസ്റ്റർ നിർമ്മാണ ആപ്പ്.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anek Malayalam", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-sans: "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+  --color-forest-950: #071811;
+  --color-forest-900: #0d241b;
+  --color-forest-800: #153528;
+  --color-forest-700: #1e4736;
+  --color-gold-400: #ffca00;
+  --color-gold-500: #e5b600;
+  --color-ink-primary: #f4f7f5;
+  --color-ink-secondary: #a9bfb5;
+  --color-ink-muted: #7b9689;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #071811;
+    color: #f4f7f5;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: #071811;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(26, 74, 52, 0.42),
+      transparent 70%
+    );
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Custom high-legibility touch range slider for zoom control */
+input[type="range"].poster-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].poster-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #1c3d2f;
+}
+
+input[type="range"].poster-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 9999px;
+  background: #ffca00;
+  border: 3px solid #071811;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].poster-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].poster-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #1c3d2f;
+}
+
+input[type="range"].poster-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffca00;
+  border: 3px solid #071811;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

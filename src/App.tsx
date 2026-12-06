@@ -16,6 +16,7 @@ import {
 } from './utils/posterCanvas';
 
 const FRAME_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/frame_70116bbd.png`;
+const LOGO_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/logo_d7422a3d.png`;
 
 function buildUniqueDownloadFilename(): string {
   const randomDigits = Math.floor(1000 + Math.random() * 9000);
@@ -72,6 +73,30 @@ export default function App() {
 
     return () => {
       active = false;
+    };
+  }, []);
+
+  // Restrict browser page-level pinch-zoom and Ctrl+wheel zoom on mobile & desktop
+  useEffect(() => {
+    const preventGesture = (e: Event) => {
+      e.preventDefault();
+    };
+    const preventCtrlWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('gesturestart', preventGesture, { passive: false });
+    document.addEventListener('gesturechange', preventGesture, { passive: false });
+    document.addEventListener('gestureend', preventGesture, { passive: false });
+    window.addEventListener('wheel', preventCtrlWheel, { passive: false });
+
+    return () => {
+      document.removeEventListener('gesturestart', preventGesture);
+      document.removeEventListener('gesturechange', preventGesture);
+      document.removeEventListener('gestureend', preventGesture);
+      window.removeEventListener('wheel', preventCtrlWheel);
     };
   }, []);
 
@@ -176,14 +201,27 @@ export default function App() {
         aria-label="ഫോട്ടോ ഫയൽ തിരഞ്ഞെടുക്കുക"
       />
 
-      {/* Clean compact top bar fitted to mobile width (no add photo button) */}
+      {/* Clean top title bar with unified left-aligned logo + 2-line brand lockup */}
       <header className="w-full border-b border-[#1C3D2F]/80 bg-[#071811]">
-        <div className="mx-auto flex min-h-[52px] w-full max-w-6xl items-center justify-center px-3.5 py-2 sm:justify-start sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-start px-3.5 py-2.5 sm:px-6">
           <a
             href="#poster-studio"
-            className="font-display max-w-full truncate text-center text-base font-bold tracking-tight text-[#F4F7F5] sm:text-left sm:text-lg"
+            className="inline-flex max-w-full items-center gap-3 text-left"
           >
-            ശാന്തപുരം ഏരിയ സമ്മേളനം
+            <img
+              src={LOGO_ASSET_PATH}
+              alt="ജമാഅത്തെ ഇസ്‌ലാമി ഹിന്ദ് ലോഗോ"
+              referrerPolicy="no-referrer"
+              className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
+            />
+            <div className="flex min-w-0 flex-col leading-tight">
+              <span className="truncate text-[11px] font-medium text-[#A9BFB5] sm:text-xs">
+                ജമാഅത്തെ ഇസ്‌ലാമി ഹിന്ദ്
+              </span>
+              <span className="font-display truncate text-sm font-bold tracking-tight text-[#F4F7F5] sm:text-base">
+                ശാന്തപുരം ഏരിയ സമ്മേളനം
+              </span>
+            </div>
           </a>
         </div>
       </header>

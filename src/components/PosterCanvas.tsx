@@ -278,16 +278,21 @@ export function PosterCanvas({
           className="block h-full w-full"
         />
 
-        {/* Centered tap-to-upload prompt positioned cleanly inside the open circular window */}
+        {/* Dimmed preview overlay with glowing 2-line focused tap-to-upload container */}
         {!photo && !photoDecoding && !frameLoading && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center pb-10">
-            <div className="flex max-w-[230px] flex-col items-center gap-2.5 rounded-2xl border border-[#24523E]/80 bg-[#071811]/75 px-5 py-4 text-center backdrop-blur-sm">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFCA00] text-[#071811]">
-                <ImagePlus className="h-5 w-5" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#040E0A]/65 backdrop-blur-[1.5px] transition-opacity duration-200">
+            <div className="add-photo-glow flex min-w-[196px] flex-col items-center gap-3 rounded-2xl border-2 border-[#FFCA00]/85 bg-[#0A2218]/95 px-6 py-5 text-center ring-4 ring-[#FFCA00]/15">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFCA00] text-[#071811] shadow-md">
+                <ImagePlus className="h-6 w-6" aria-hidden="true" />
               </div>
-              <span className="text-sm font-semibold leading-snug text-[#F4F7F5]">
-                ഫോട്ടോ ചേർക്കാൻ ടാപ്പ് ചെയ്യുക
-              </span>
+              <div className="flex flex-col leading-snug">
+                <span className="block text-sm font-semibold text-[#F4F7F5] sm:text-base">
+                  ഫോട്ടോ ചേർക്കാൻ
+                </span>
+                <span className="block text-sm font-bold text-[#FFCA00] sm:text-base">
+                  ടാപ്പ് ചെയ്യുക
+                </span>
+              </div>
             </div>
           </div>
         )}

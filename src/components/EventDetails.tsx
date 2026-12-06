@@ -5,11 +5,16 @@ interface EventDetailsProps {
   onOpenInstructions: () => void;
 }
 
-const PROGRAM_DETAILS = [
-  { label: 'തിയ്യതി', value: '2026 ഡിസംബർ 12, ശനി' },
-  { label: 'സമയം', value: 'വൈകുന്നേരം 04:30 – 09:00' },
-  { label: 'വേദി', value: 'അൽ ജാമിഅ കാമ്പസ്, ശാന്തപുരം' },
-  { label: 'സംഘാടകർ', value: 'ജമാഅത്തെ ഇസ്‌ലാമി ഹിന്ദ്, ശാന്തപുരം ഏരിയ' },
+interface ProgramDetailItem {
+  label: string;
+  lines: string[];
+}
+
+const PROGRAM_DETAILS: ProgramDetailItem[] = [
+  { label: 'തിയ്യതി', lines: ['2026 ഡിസംബർ 12, ശനി'] },
+  { label: 'സമയം', lines: ['വൈകുന്നേരം 04:30 – 09:00'] },
+  { label: 'വേദി', lines: ['അൽ ജാമിഅ കാമ്പസ്, ശാന്തപുരം'] },
+  { label: 'സംഘാടകർ', lines: ['ജമാഅത്തെ ഇസ്‌ലാമി ഹിന്ദ്', 'ശാന്തപുരം ഏരിയ'] },
 ];
 
 export function EventDetails({ onOpenInstructions }: EventDetailsProps) {
@@ -20,9 +25,13 @@ export function EventDetails({ onOpenInstructions }: EventDetailsProps) {
           {PROGRAM_DETAILS.map((item) => (
             <div key={item.label} className="flex flex-col gap-1 break-words">
               <span className="text-xs font-medium text-[#7B9689]">{item.label}</span>
-              <span className="text-sm font-semibold leading-snug text-[#F4F7F5] sm:text-base">
-                {item.value}
-              </span>
+              <div className="flex flex-col text-sm font-semibold leading-snug text-[#F4F7F5] sm:text-base">
+                {item.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>

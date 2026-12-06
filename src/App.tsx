@@ -15,7 +15,7 @@ import {
   triggerBlobDownload,
 } from './utils/posterCanvas';
 
-const FRAME_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/frame_70116bbd.png`;
+const FRAME_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/frame_cdb4ea38.png`;
 const LOGO_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/logo_d7422a3d.png`;
 
 function buildUniqueDownloadFilename(): string {

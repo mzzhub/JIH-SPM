@@ -46,57 +46,69 @@ export function BottomCountdown() {
   }, []);
 
   const units = [
-    { label: 'ദിവസം', value: padTwo(countdown.days) },
-    { label: 'മണിക്കൂർ', value: padTwo(countdown.hours) },
-    { label: 'മിനിറ്റ്', value: padTwo(countdown.minutes) },
-    { label: 'സെക്കൻഡ്', value: padTwo(countdown.seconds) },
+    {
+      label: countdown.days === 1 ? 'Day' : 'Days',
+      value: padTwo(countdown.days),
+    },
+    {
+      label: countdown.hours === 1 ? 'Hour' : 'Hours',
+      value: padTwo(countdown.hours),
+    },
+    {
+      label: countdown.minutes === 1 ? 'Min' : 'Mins',
+      value: padTwo(countdown.minutes),
+    },
+    {
+      label: countdown.seconds === 1 ? 'Sec' : 'Secs',
+      value: padTwo(countdown.seconds),
+    },
   ];
 
   return (
-    <footer
+    <aside
       id="event-countdown"
-      className="mt-auto w-full border-t border-[#1C3D2F] bg-[#06130D] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6"
+      aria-label="Event Countdown"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1C3D2F] bg-[#06130D]/95 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:px-6"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 sm:flex-row sm:gap-4">
-        <span className="text-xs font-medium text-[#7B9689] whitespace-nowrap">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-center sm:justify-between sm:gap-4">
+        <span className="hidden text-xs font-medium text-[#A9BFB5] sm:inline">
           ശാന്തപുരം ഏരിയ സമ്മേളനം · ഡിസംബർ 12
         </span>
 
         {countdown.phase === 'upcoming' && (
-          <div
-            className="flex items-center gap-3 sm:gap-4"
-            aria-label="സമ്മേളന കൗണ്ട്ഡൗൺ"
-          >
-            {units.map((unit, index) => (
-              <div key={unit.label} className="flex items-baseline gap-1">
-                <span className="font-display text-sm font-bold tabular-nums text-[#FFCA00] sm:text-base">
+          <div className="grid w-full max-w-sm grid-cols-4 gap-1.5 sm:w-auto sm:min-w-[300px] sm:gap-2">
+            {units.map((unit) => (
+              <div
+                key={unit.label}
+                className="flex flex-col items-center justify-center rounded-lg border border-[#1C3D2F] bg-[#0D241B] px-1.5 py-1.5 sm:px-3"
+              >
+                <span className="font-display text-sm font-bold leading-none tabular-nums text-[#FFCA00] sm:text-base">
                   {unit.value}
                 </span>
-                <span className="text-[11px] font-medium text-[#A9BFB5] sm:text-xs">
+                <span className="mt-1 text-[10px] font-medium leading-none text-[#A9BFB5] sm:text-[11px]">
                   {unit.label}
                 </span>
-                {index < units.length - 1 && (
-                  <span aria-hidden="true" className="ml-2 text-[#1C3D2F]">
-                    ·
-                  </span>
-                )}
               </div>
             ))}
           </div>
         )}
 
         {countdown.phase === 'ongoing' && (
-          <p className="font-display text-sm font-bold text-[#FFCA00] sm:text-base">
-            സമ്മേളനം നടന്നുകൊണ്ടിരിക്കുന്നു
-          </p>
+          <div className="rounded-lg border border-[#FFCA00]/35 bg-[#0D241B] px-4 py-2 text-center">
+            <p className="font-display text-sm font-bold text-[#FFCA00] sm:text-base">
+              സമ്മേളനം നടന്നുകൊണ്ടിരിക്കുന്നു
+            </p>
+          </div>
         )}
 
         {countdown.phase === 'concluded' && (
-          <p className="font-display text-sm font-bold text-[#F4F7F5] sm:text-base">
-            സമ്മേളനം സമാപിച്ചിരിക്കുന്നു
-          </p>
+          <div className="rounded-lg border border-[#1C3D2F] bg-[#0D241B] px-4 py-2 text-center">
+            <p className="font-display text-sm font-bold text-[#F4F7F5] sm:text-base">
+              സമ്മേളനം സമാപിച്ചിരിക്കുന്നു
+            </p>
+          </div>
         )}
       </div>
-    </footer>
+    </aside>
   );
 }

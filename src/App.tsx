@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { CheckCircle2, ImagePlus } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { BottomCountdown } from './components/BottomCountdown';
 import { EventDetails } from './components/EventDetails';
 import { InstructionsModal } from './components/InstructionsModal';
@@ -266,47 +266,38 @@ export default function App() {
         aria-label="ഫോട്ടോ ഫയൽ തിരഞ്ഞെടുക്കുക"
       />
 
-      {/* Compact Top Bar without extra navigation links */}
-      <header className="sticky top-0 z-30 border-b border-[#1C3D2F]/80 bg-[#071811]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:gap-8 sm:px-6">
+      {/* Clean compact top bar fitted to mobile width (no add photo button) */}
+      <header className="w-full border-b border-[#1C3D2F]/80 bg-[#071811]">
+        <div className="mx-auto flex min-h-[52px] w-full max-w-6xl items-center justify-center px-3.5 py-2 sm:justify-start sm:px-6">
           <a
             href="#poster-studio"
-            className="font-display truncate text-base font-bold tracking-tight text-[#F4F7F5] whitespace-nowrap shrink-0 sm:text-lg"
+            className="font-display max-w-full truncate text-center text-base font-bold tracking-tight text-[#F4F7F5] sm:text-left sm:text-lg"
           >
             ശാന്തപുരം ഏരിയ സമ്മേളനം
           </a>
-
-          <button
-            type="button"
-            onClick={handleRequestUpload}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#FFCA00] px-3.5 py-2 text-xs font-bold text-[#071811] transition-colors hover:bg-[#E5B600] active:scale-[0.98] whitespace-nowrap shrink-0 sm:px-4 sm:text-sm"
-          >
-            <ImagePlus className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>ഫോട്ടോ ചേർക്കുക</span>
-          </button>
         </div>
       </header>
 
-      <main id="poster-studio" className="flex-1">
-        {/* Compact Event Header — Zero clutter so studio sits immediately above the fold */}
-        <section className="mx-auto w-full max-w-6xl px-4 pt-5 pb-4 sm:px-6 sm:pt-8 sm:pb-6">
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[#A9BFB5] sm:text-sm">
+      <main id="poster-studio" className="w-full flex-1 pb-24 sm:pb-24">
+        {/* Mobile-fitted text container for event header & title */}
+        <section className="mx-auto w-full max-w-6xl px-3.5 pt-4 pb-4 sm:px-6 sm:pt-6 sm:pb-6">
+          <div className="w-full rounded-2xl border border-[#1C3D2F] bg-[#0D241B] px-4 py-3.5 sm:px-6 sm:py-5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#A9BFB5] sm:text-sm">
               <span>ജമാഅത്തെ ഇസ്‌ലാമി ഹിന്ദ്</span>
               <span aria-hidden="true">·</span>
               <span className="text-[#FFCA00]">2026 ഡിസംബർ 12, ശനി 04:30 PM</span>
               <span aria-hidden="true">·</span>
               <span>അൽ ജാമിഅ കാമ്പസ്</span>
             </div>
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#F4F7F5] sm:text-4xl">
+            <h1 className="mt-1.5 break-words text-xl font-bold leading-snug tracking-tight text-[#F4F7F5] sm:text-3xl">
               ഞാനും പങ്കെടുക്കുന്നു - പ്രൊഫൈൽ ഫോട്ടോ
             </h1>
           </div>
         </section>
 
         {/* Primary Mobile-First Interactive Studio (2-column balanced stretch on desktop) */}
-        <section className="mx-auto w-full max-w-6xl px-4 pb-6 sm:px-6">
-          <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-8">
+        <section className="mx-auto w-full max-w-6xl px-3.5 pb-2 sm:px-6">
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12 lg:gap-8">
             <div className="mx-auto w-full max-w-[560px] lg:col-span-7 lg:mx-0 lg:max-w-none">
               <PosterCanvas
                 frameImage={frameImage}
@@ -354,12 +345,12 @@ export default function App() {
         onClose={() => setInstructionsOpen(false)}
       />
 
-      {/* Non-intrusive Malayalam toast confirmation */}
+      {/* Non-intrusive Malayalam toast confirmation positioned above the fixed bottom countdown */}
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-2.5 rounded-xl border border-[#2C6149] bg-[#0D241B]/96 px-4 py-3 text-sm font-medium text-[#F4F7F5] shadow-xl backdrop-blur-md"
+          className="fixed bottom-20 left-1/2 z-50 flex w-[calc(100%-1.75rem)] max-w-md -translate-x-1/2 items-center gap-2.5 rounded-xl border border-[#2C6149] bg-[#0D241B]/96 px-4 py-3 text-sm font-medium text-[#F4F7F5] shadow-xl backdrop-blur-md sm:bottom-20"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FFCA00]" aria-hidden="true" />
           <span>{toastMessage}</span>

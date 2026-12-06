@@ -14,11 +14,11 @@ const PROGRAM_DETAILS = [
 
 export function EventDetails({ onOpenInstructions }: EventDetailsProps) {
   return (
-    <section id="program-details" className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-      <div className="border-t border-[#1C3D2F] pt-8">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <section id="program-details" className="mx-auto w-full max-w-6xl px-3.5 py-5 sm:px-6 lg:py-8">
+      <div className="rounded-2xl border border-[#1C3D2F] bg-[#0D241B] p-4 sm:p-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROGRAM_DETAILS.map((item) => (
-            <div key={item.label} className="flex flex-col gap-1">
+            <div key={item.label} className="flex flex-col gap-1 break-words">
               <span className="text-xs font-medium text-[#7B9689]">{item.label}</span>
               <span className="text-sm font-semibold leading-snug text-[#F4F7F5] sm:text-base">
                 {item.value}
@@ -27,14 +27,14 @@ export function EventDetails({ onOpenInstructions }: EventDetailsProps) {
           ))}
         </div>
 
-        <div className="mt-6 flex justify-start">
+        <div className="mt-4 border-t border-[#1C3D2F] pt-3">
           <button
             type="button"
             onClick={onOpenInstructions}
             className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[#A9BFB5] transition-colors hover:text-[#FFCA00] sm:text-sm"
           >
             <HelpCircle className="h-4 w-4 shrink-0 text-[#FFCA00]" aria-hidden="true" />
-            <span>പോസ്റ്റർ തയ്യാറാക്കുന്ന വിധം വീണ്ടും കാണുക</span>
+            <span>പ്രൊഫൈൽ തയ്യാറാക്കുന്ന വിധം വീണ്ടും കാണുക</span>
           </button>
         </div>
       </div>

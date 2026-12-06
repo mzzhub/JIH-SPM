@@ -1,8 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface InstructionsModalProps {
   open: boolean;
   onClose: () => void;
+}
+
+interface ViewportSize {
+  width: number;
+  height: number;
 }
 
 const USAGE_STEPS = [
@@ -26,9 +31,25 @@ const USAGE_STEPS = [
   },
 ];
 
+function readViewportSize(): ViewportSize {
+  if (typeof window === 'undefined') {
+    return { width: 390, height: 844 };
+  }
+  const vv = window.visualViewport;
+  return {
+    width: Math.round(vv?.width ?? window.innerWidth),
+    height: Math.round(vv?.height ?? window.innerHeight),
+  };
+}
+
 export function InstructionsModal({ open, onClose }: InstructionsModalProps) {
+  const [viewport, setViewport] = useState<ViewportSize>(() => readViewportSize());
+
   useEffect(() => {
     if (!open) return;
+
+    const updateViewport = () => setViewport(readViewportSize());
+    updateViewport();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -38,43 +59,78 @@ export function InstructionsModal({ open, onClose }: InstructionsModalProps) {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    window.addEventListener('resize', updateViewport);
+    window.addEventListener('orientationchange', updateViewport);
+    window.visualViewport?.addEventListener('resize', updateViewport);
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener('resize', updateViewport);
+      window.removeEventListener('orientationchange', updateViewport);
+      window.visualViewport?.removeEventListener('resize', updateViewport);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, onClose]);
 
   if (!open) return null;
 
+  // Analyze device dimensions to guarantee clean fit without clipping or overflow
+  const isCompactHeight = viewport.height < 640;
+  const isNarrowWidth = viewport.width < 380;
+  const horizontalMargin = isNarrowWidth ? 20 : 32;
+  const verticalMargin = isCompactHeight ? 24 : 40;
+  const computedMaxWidth = Math.min(Math.max(260, viewport.width - horizontalMargin), 440);
+  const computedMaxHeight = Math.max(240, viewport.height - verticalMargin);
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="instructions-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl border border-[#24523E] bg-[#0D241B] p-6 shadow-2xl"
+        style={{
+          maxWidth: `${computedMaxWidth}px`,
+          maxHeight: `${computedMaxHeight}px`,
+        }}
+        className={`flex w-full flex-col overflow-hidden rounded-2xl border border-[#24523E] bg-[#0D241B] shadow-2xl ${
+          isCompactHeight || isNarrowWidth ? 'p-4' : 'p-5 sm:p-6'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <h2
           id="instructions-modal-title"
-          className="text-xl font-bold tracking-tight text-[#F4F7F5]"
+          className={`shrink-0 font-bold tracking-tight text-[#F4F7F5] ${
+            isCompactHeight || isNarrowWidth ? 'text-lg' : 'text-xl'
+          }`}
         >
-          പോസ്റ്റർ തയ്യാറാക്കുന്ന വിധം
+          പ്രൊഫൈൽ തയ്യാറാക്കുന്ന വിധം
         </h2>
 
-        <div className="mt-5 flex flex-col gap-4">
+        <div
+          className={`min-h-0 flex-1 overflow-y-auto pr-1 ${
+            isCompactHeight ? 'mt-3 flex flex-col gap-3' : 'mt-4 flex flex-col gap-4'
+          }`}
+        >
           {USAGE_STEPS.map((step) => (
-            <div key={step.number} className="flex flex-col gap-1">
-              <h3 className="text-sm font-semibold text-[#F4F7F5] sm:text-base">
+            <div key={step.number} className="flex flex-col gap-0.5">
+              <h3
+                className={`font-semibold text-[#F4F7F5] ${
+                  isCompactHeight || isNarrowWidth ? 'text-sm' : 'text-sm sm:text-base'
+                }`}
+              >
                 <span className="mr-2 tabular-nums text-[#FFCA00]">{step.number}</span>
                 {step.title}
               </h3>
-              <p className="text-xs leading-relaxed text-[#A9BFB5] sm:text-sm">
+              <p
+                className={`leading-relaxed text-[#A9BFB5] ${
+                  isCompactHeight || isNarrowWidth ? 'text-xs' : 'text-xs sm:text-sm'
+                }`}
+              >
                 {step.description}
               </p>
             </div>
@@ -84,7 +140,9 @@ export function InstructionsModal({ open, onClose }: InstructionsModalProps) {
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#FFCA00] px-5 py-3 text-base font-bold text-[#071811] transition-transform duration-150 hover:bg-[#E5B600] active:scale-[0.98]"
+          className={`shrink-0 flex min-h-[46px] w-full items-center justify-center rounded-xl bg-[#FFCA00] px-5 py-2.5 text-base font-bold text-[#071811] transition-transform duration-150 hover:bg-[#E5B600] active:scale-[0.98] ${
+            isCompactHeight ? 'mt-4' : 'mt-5'
+          }`}
         >
           OK
         </button>

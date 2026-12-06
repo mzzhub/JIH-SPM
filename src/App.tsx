@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { BottomCountdown } from './components/BottomCountdown';
+import { DownloadSuccessModal } from './components/DownloadSuccessModal';
 import { EventDetails } from './components/EventDetails';
 import { InstructionsModal } from './components/InstructionsModal';
 import { PosterCanvas } from './components/PosterCanvas';
@@ -15,7 +16,12 @@ import {
 } from './utils/posterCanvas';
 
 const FRAME_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/frame_70116bbd.png`;
-const EXPORT_FILENAME = 'shanthapuram-area-sammelanam-poster.png';
+
+function buildUniqueDownloadFilename(): string {
+  const randomDigits = Math.floor(1000 + Math.random() * 9000);
+  const stamp = Date.now().toString().slice(-6);
+  return `shanthapuram-area-sammelanam-${stamp}-${randomDigits}.png`;
+}
 
 export default function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -33,6 +39,7 @@ export default function App() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [instructionsOpen, setInstructionsOpen] = useState(true);
+  const [downloadSuccessOpen, setDownloadSuccessOpen] = useState(false);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -146,8 +153,8 @@ export default function App() {
 
     try {
       const blob = await exportPosterPngBlob(frameImage, photo.image, transform);
-      triggerBlobDownload(blob, EXPORT_FILENAME);
-      showToast('പോസ്റ്റർ ഉയർന്ന നിലവാരത്തിൽ ഡൗൺലോഡ് ചെയ്തു');
+      triggerBlobDownload(blob, buildUniqueDownloadFilename());
+      setDownloadSuccessOpen(true);
     } catch {
       setErrorMessage(
         'പോസ്റ്റർ സേവ് ചെയ്യുന്നതിൽ തടസ്സമുണ്ടായി. ദയവായി വീണ്ടും ശ്രമിക്കുക.'
@@ -243,6 +250,12 @@ export default function App() {
       <InstructionsModal
         open={instructionsOpen}
         onClose={() => setInstructionsOpen(false)}
+      />
+
+      {/* Post-download social profile guidance popup with OK button */}
+      <DownloadSuccessModal
+        open={downloadSuccessOpen}
+        onClose={() => setDownloadSuccessOpen(false)}
       />
 
       {/* Non-intrusive Malayalam toast confirmation positioned above the fixed bottom countdown */}

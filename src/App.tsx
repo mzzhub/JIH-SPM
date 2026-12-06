@@ -16,35 +16,6 @@ import {
 
 const FRAME_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/frame_70116bbd.png`;
 const EXPORT_FILENAME = 'shanthapuram-area-sammelanam-poster.png';
-const SHARE_TITLE = 'ശാന്തപുരം ഏരിയ സമ്മേളനം — പ്രൊഫൈൽ പോസ്റ്റർ';
-const SHARE_TEXT =
-  'ഞാനും പങ്കെടുക്കുന്നു! ജമാഅത്തെ ഇസ്‌ലാമി ഹിന്ദ് ശാന്തപുരം ഏരിയ സമ്മേളനം · 2026 ഡിസംബർ 12 ശനി വൈകുന്നേരം 04:30 · അൽ ജാമിഅ കാമ്പസ്. നിങ്ങളുടെ ഫോട്ടോ ചേർത്ത് പ്രൊഫൈൽ പോസ്റ്റർ നിർമ്മിക്കാം:';
-
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // Fall back to execCommand below
-  }
-
-  try {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(textarea);
-    return ok;
-  } catch {
-    return false;
-  }
-}
 
 export default function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -59,7 +30,6 @@ export default function App() {
   const [transform, setTransform] = useState<PhotoTransform>(DEFAULT_TRANSFORM);
 
   const [exporting, setExporting] = useState(false);
-  const [sharing, setSharing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [instructionsOpen, setInstructionsOpen] = useState(true);
@@ -177,80 +147,13 @@ export default function App() {
     try {
       const blob = await exportPosterPngBlob(frameImage, photo.image, transform);
       triggerBlobDownload(blob, EXPORT_FILENAME);
-      showToast('പോസ്റ്റർ ഉയർന്ന നിലവാരത്തിൽ (1080×1080) ഡൗൺലോഡ് ചെയ്തു');
+      showToast('പോസ്റ്റർ ഉയർന്ന നിലവാരത്തിൽ ഡൗൺലോഡ് ചെയ്തു');
     } catch {
       setErrorMessage(
         'പോസ്റ്റർ സേവ് ചെയ്യുന്നതിൽ തടസ്സമുണ്ടായി. ദയവായി വീണ്ടും ശ്രമിക്കുക.'
       );
     } finally {
       setExporting(false);
-    }
-  }, [frameImage, photo, showToast, transform]);
-
-  const handleCopyLink = useCallback(async () => {
-    const shareUrl = window.location.href;
-    const copied = await copyTextToClipboard(`${SHARE_TEXT} ${shareUrl}`);
-    if (copied) {
-      showToast('ക്യാമ്പയിൻ ലിങ്ക് പകർത്തി — ഇനി പങ്കിടാം');
-    } else {
-      setErrorMessage('ലിങ്ക് പകർത്താൻ കഴിഞ്ഞില്ല. ബ്രൗസർ വിലാസത്തിൽ നിന്ന് പകർത്തുക.');
-    }
-  }, [showToast]);
-
-  const handleShare = useCallback(async () => {
-    setSharing(true);
-    setErrorMessage(null);
-    const shareUrl = window.location.href;
-
-    try {
-      // 1. If a poster is ready and the mobile browser supports sharing files, attach the 1080x1080 PNG
-      if (photo && frameImage && typeof navigator.share === 'function') {
-        const blob = await exportPosterPngBlob(frameImage, photo.image, transform);
-        const file = new File([blob], EXPORT_FILENAME, { type: 'image/png' });
-
-        if (
-          typeof navigator.canShare === 'function' &&
-          navigator.canShare({ files: [file] })
-        ) {
-          await navigator.share({
-            title: SHARE_TITLE,
-            text: `${SHARE_TEXT} ${shareUrl}`,
-            files: [file],
-          });
-          showToast('പോസ്റ്റർ പങ്കിട്ടു');
-          return;
-        }
-      }
-
-      // 2. Otherwise use native Web Share API with title, text & URL
-      if (typeof navigator.share === 'function') {
-        await navigator.share({
-          title: SHARE_TITLE,
-          text: SHARE_TEXT,
-          url: shareUrl,
-        });
-        showToast('ക്യാമ്പയിൻ പങ്കിട്ടു');
-        return;
-      }
-
-      // 3. Clean clipboard fallback for desktop browsers without Web Share API
-      const copied = await copyTextToClipboard(`${SHARE_TEXT} ${shareUrl}`);
-      if (copied) {
-        showToast('പങ്കിടാനുള്ള സന്ദേശവും ലിങ്കും പകർത്തി');
-      } else {
-        setErrorMessage('പങ്കിടൽ പിന്തുണയ്ക്കുന്നില്ല. പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്ത് പങ്കിടുക.');
-      }
-    } catch (err) {
-      // Ignore user-cancelled native share sheets
-      if (err instanceof DOMException && err.name === 'AbortError') {
-        return;
-      }
-      const copied = await copyTextToClipboard(`${SHARE_TEXT} ${shareUrl}`);
-      if (copied) {
-        showToast('പങ്കിടാനുള്ള സന്ദേശവും ലിങ്കും പകർത്തി');
-      }
-    } finally {
-      setSharing(false);
     }
   }, [frameImage, photo, showToast, transform]);
 
@@ -319,14 +222,11 @@ export default function App() {
                 frameReady={Boolean(frameImage)}
                 transform={transform}
                 exporting={exporting}
-                sharing={sharing}
                 errorMessage={errorMessage}
                 onRequestUpload={handleRequestUpload}
                 onZoomChange={handleZoomChange}
                 onReset={handleReset}
                 onDownload={handleDownload}
-                onShare={handleShare}
-                onCopyLink={handleCopyLink}
               />
             </div>
           </div>

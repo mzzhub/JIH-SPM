@@ -3,13 +3,11 @@ import {
   AlertCircle,
   Download,
   ImagePlus,
-  Link2,
   Loader2,
   Minus,
   Plus,
   RefreshCw,
   RotateCcw,
-  Share2,
   ShieldCheck,
 } from 'lucide-react';
 import type { LoadedPhoto, PhotoTransform } from '../types/poster';
@@ -21,14 +19,11 @@ interface StudioControlsProps {
   frameReady: boolean;
   transform: PhotoTransform;
   exporting: boolean;
-  sharing: boolean;
   errorMessage: string | null;
   onRequestUpload: () => void;
   onZoomChange: (nextZoom: number) => void;
   onReset: () => void;
   onDownload: () => void;
-  onShare: () => void;
-  onCopyLink: () => void;
 }
 
 export function StudioControls({
@@ -37,14 +32,11 @@ export function StudioControls({
   frameReady,
   transform,
   exporting,
-  sharing,
   errorMessage,
   onRequestUpload,
   onZoomChange,
   onReset,
   onDownload,
-  onShare,
-  onCopyLink,
 }: StudioControlsProps) {
   const zoomPercent = Math.round(transform.zoom * 100);
   const canExport = Boolean(photo && frameReady && !photoDecoding && !exporting);
@@ -164,35 +156,35 @@ export function StudioControls({
               </div>
             </div>
 
-            {/* Secondary Framing Buttons: Reset Center + Replace Photo */}
-            <div className="grid grid-cols-2 gap-2.5">
+            {/* Vertically Stacked Reset & Change Photo Buttons for full text legibility */}
+            <div className="flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={onReset}
                 disabled={!isModified}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#1C3D2F] bg-[#071811] px-3 py-2.5 text-sm font-medium text-[#F4F7F5] transition-colors hover:border-[#2E5E49] active:scale-[0.98] disabled:opacity-45 whitespace-nowrap"
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#1C3D2F] bg-[#071811] px-4 py-2.5 text-sm font-medium text-[#F4F7F5] transition-colors hover:border-[#2E5E49] active:scale-[0.98] disabled:opacity-45"
               >
                 <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">പുനഃക്രമീകരിക്കുക</span>
+                <span>പുനഃക്രമീകരിക്കുക</span>
               </button>
 
               <button
                 type="button"
                 onClick={onRequestUpload}
                 disabled={photoDecoding}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#1C3D2F] bg-[#071811] px-3 py-2.5 text-sm font-medium text-[#F4F7F5] transition-colors hover:border-[#2E5E49] active:scale-[0.98] disabled:opacity-45 whitespace-nowrap"
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#1C3D2F] bg-[#071811] px-4 py-2.5 text-sm font-medium text-[#F4F7F5] transition-colors hover:border-[#2E5E49] active:scale-[0.98] disabled:opacity-45"
               >
                 <RefreshCw className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">ഫോട്ടോ മാറ്റുക</span>
+                <span>ഫോട്ടോ മാറ്റുക</span>
               </button>
             </div>
           </div>
         )}
       </div>
 
-      {/* Primary Thumb-Zone Export & One-Click Share Actions */}
-      <div className="flex flex-col gap-3 border-t border-[#1C3D2F] pt-5">
-        {photo && (
+      {/* Primary Download Action */}
+      {photo && (
+        <div className="border-t border-[#1C3D2F] pt-5">
           <button
             type="button"
             onClick={onDownload}
@@ -202,44 +194,17 @@ export function StudioControls({
             {exporting ? (
               <>
                 <Loader2 className="h-5 w-5 animate-spin shrink-0" aria-hidden="true" />
-                <span>ഡൗൺലോഡ് തയ്യാറാക്കുന്നു...</span>
+                <span>Downloading...</span>
               </>
             ) : (
               <>
                 <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക</span>
+                <span>Download</span>
               </>
             )}
           </button>
-        )}
-
-        <div className={photo ? 'grid grid-cols-2 gap-2.5' : 'flex flex-col gap-2.5'}>
-          <button
-            type="button"
-            onClick={onShare}
-            disabled={sharing}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#2B5944] bg-[#133124] px-4 py-2.5 text-sm font-semibold text-[#F4F7F5] transition-colors hover:border-[#FFCA00]/60 hover:bg-[#183C2C] active:scale-[0.98] disabled:opacity-50 whitespace-nowrap"
-          >
-            {sharing ? (
-              <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
-            ) : (
-              <Share2 className="h-4 w-4 shrink-0 text-[#FFCA00]" aria-hidden="true" />
-            )}
-            <span className="truncate">{photo ? 'പങ്കിടുക' : 'ക്യാമ്പയിൻ പങ്കിടുക'}</span>
-          </button>
-
-          {photo && (
-            <button
-              type="button"
-              onClick={onCopyLink}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#1C3D2F] bg-[#071811] px-4 py-2.5 text-sm font-medium text-[#A9BFB5] transition-colors hover:border-[#2E5E49] hover:text-[#F4F7F5] active:scale-[0.98] whitespace-nowrap"
-            >
-              <Link2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">ലിങ്ക് പകർത്തുക</span>
-            </button>
-          )}
         </div>
-      </div>
+      )}
     </div>
   );
 }

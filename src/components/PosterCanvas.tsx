@@ -318,24 +318,17 @@ export function PosterCanvas({
         )}
       </div>
 
-      {/* Unobtrusive gesture instruction directly beneath the square stage */}
-      <div className="flex min-h-[24px] items-center justify-between gap-3 px-1 text-xs text-[#A9BFB5]">
-        {photo ? (
-          <span className="flex items-center gap-1.5 leading-relaxed">
-            <Move className="h-3.5 w-3.5 shrink-0 text-[#FFCA00]" aria-hidden="true" />
+      {/* Unobtrusive gesture instruction shown only after a photo is loaded */}
+      {photo && (
+        <div className="flex items-center gap-1.5 px-1 text-xs text-[#A9BFB5]">
+          <Move className="h-3.5 w-3.5 shrink-0 text-[#FFCA00]" aria-hidden="true" />
+          <span className="leading-relaxed">
             {hasInteracted
               ? 'ഫ്രെയിമിനുള്ളിൽ ഫോട്ടോ ഇഷ്ടാനുസരണം ക്രമീകരിക്കാം'
               : 'ഫോട്ടോ നീക്കാൻ വിരൽ വച്ച് വലിക്കുക · സൂം ചെയ്യാൻ പിഞ്ച് ചെയ്യുക'}
           </span>
-        ) : (
-          <span className="leading-relaxed">
-            1080×1080 ചതുരത്തിലേക്ക് സ്വയമേവ ക്രമീകരിക്കപ്പെടും
-          </span>
-        )}
-        <span className="shrink-0 font-medium tabular-nums text-[#7B9689]">
-          1080×1080
-        </span>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

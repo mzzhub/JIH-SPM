@@ -55,58 +55,47 @@ export function BottomCountdown() {
   return (
     <footer
       id="event-countdown"
-      className="mt-auto border-t border-[#1C3D2F] bg-[#06130D] px-4 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-6"
+      className="mt-auto w-full border-t border-[#1C3D2F] bg-[#06130D] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6"
     >
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 sm:flex-row sm:gap-4">
+        <span className="text-xs font-medium text-[#7B9689] whitespace-nowrap">
+          ശാന്തപുരം ഏരിയ സമ്മേളനം · ഡിസംബർ 12
+        </span>
+
         {countdown.phase === 'upcoming' && (
-          <>
-            <p className="text-xs font-medium text-[#A9BFB5] sm:text-sm">
-              സമ്മേളനത്തിലേക്ക് ഇനി
-            </p>
-            <div
-              className="mt-4 grid w-full max-w-lg grid-cols-4 gap-2 sm:gap-4"
-              aria-label="സമ്മേളന കൗണ്ട്ഡൗൺ"
-            >
-              {units.map((unit) => (
-                <div
-                  key={unit.label}
-                  className="flex flex-col items-center justify-center rounded-xl border border-[#1C3D2F] bg-[#0D241B] px-2 py-3.5 sm:px-4 sm:py-5"
-                >
-                  <span className="font-display text-2xl font-bold tracking-tight tabular-nums text-[#FFCA00] sm:text-4xl">
-                    {unit.value}
+          <div
+            className="flex items-center gap-3 sm:gap-4"
+            aria-label="സമ്മേളന കൗണ്ട്ഡൗൺ"
+          >
+            {units.map((unit, index) => (
+              <div key={unit.label} className="flex items-baseline gap-1">
+                <span className="font-display text-sm font-bold tabular-nums text-[#FFCA00] sm:text-base">
+                  {unit.value}
+                </span>
+                <span className="text-[11px] font-medium text-[#A9BFB5] sm:text-xs">
+                  {unit.label}
+                </span>
+                {index < units.length - 1 && (
+                  <span aria-hidden="true" className="ml-2 text-[#1C3D2F]">
+                    ·
                   </span>
-                  <span className="mt-1 text-xs font-medium text-[#A9BFB5] sm:text-sm">
-                    {unit.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </>
+                )}
+              </div>
+            ))}
+          </div>
         )}
 
         {countdown.phase === 'ongoing' && (
-          <div className="rounded-2xl border border-[#FFCA00]/35 bg-[#0D241B] px-6 py-6 sm:px-10">
-            <p className="font-display text-xl font-bold text-[#FFCA00] sm:text-2xl">
-              സമ്മേളനം നടന്നുകൊണ്ടിരിക്കുന്നു
-            </p>
-          </div>
+          <p className="font-display text-sm font-bold text-[#FFCA00] sm:text-base">
+            സമ്മേളനം നടന്നുകൊണ്ടിരിക്കുന്നു
+          </p>
         )}
 
         {countdown.phase === 'concluded' && (
-          <div className="rounded-2xl border border-[#1C3D2F] bg-[#0D241B] px-6 py-6 sm:px-10">
-            <p className="font-display text-xl font-bold text-[#F4F7F5] sm:text-2xl">
-              സമ്മേളനം സമാപിച്ചിരിക്കുന്നു
-            </p>
-          </div>
+          <p className="font-display text-sm font-bold text-[#F4F7F5] sm:text-base">
+            സമ്മേളനം സമാപിച്ചിരിക്കുന്നു
+          </p>
         )}
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-[#7B9689]">
-          <span>ജമാഅത്തെ ഇസ്‌ലാമി ഹിന്ദ്</span>
-          <span aria-hidden="true">·</span>
-          <span>ശാന്തപുരം ഏരിയ സമ്മേളനം</span>
-          <span aria-hidden="true">·</span>
-          <span>2026 ഡിസംബർ 12</span>
-        </div>
       </div>
     </footer>
   );

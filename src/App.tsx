@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, ImagePlus } from 'lucide-react';
 import { BottomCountdown } from './components/BottomCountdown';
 import { EventDetails } from './components/EventDetails';
+import { InstructionsModal } from './components/InstructionsModal';
 import { PosterCanvas } from './components/PosterCanvas';
 import { StudioControls } from './components/StudioControls';
 import type { LoadedPhoto, PhotoTransform } from './types/poster';
@@ -13,7 +14,7 @@ import {
   triggerBlobDownload,
 } from './utils/posterCanvas';
 
-const FRAME_ASSET_PATH = '/assets/aistudio/frame_70116bbd.png';
+const FRAME_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/frame_70116bbd.png`;
 const EXPORT_FILENAME = 'shanthapuram-area-sammelanam-poster.png';
 const SHARE_TITLE = 'ശാന്തപുരം ഏരിയ സമ്മേളനം — പ്രൊഫൈൽ പോസ്റ്റർ';
 const SHARE_TEXT =
@@ -61,6 +62,7 @@ export default function App() {
   const [sharing, setSharing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [instructionsOpen, setInstructionsOpen] = useState(true);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -264,7 +266,7 @@ export default function App() {
         aria-label="ഫോട്ടോ ഫയൽ തിരഞ്ഞെടുക്കുക"
       />
 
-      {/* Compact 3-zone Top Navigation Bar (<= 56px mobile height) */}
+      {/* Compact Top Bar without extra navigation links */}
       <header className="sticky top-0 z-30 border-b border-[#1C3D2F]/80 bg-[#071811]/92 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:gap-8 sm:px-6">
           <a
@@ -273,30 +275,6 @@ export default function App() {
           >
             ശാന്തപുരം ഏരിയ സമ്മേളനം
           </a>
-
-          <nav
-            aria-label="പ്രധാന മെനു"
-            className="hidden items-center gap-6 text-sm font-medium text-[#A9BFB5] md:flex"
-          >
-            <a
-              href="#poster-studio"
-              className="transition-colors hover:text-[#F4F7F5] whitespace-nowrap shrink-0"
-            >
-              പോസ്റ്റർ നിർമ്മിക്കുക
-            </a>
-            <a
-              href="#program-details"
-              className="transition-colors hover:text-[#F4F7F5] whitespace-nowrap shrink-0"
-            >
-              പരിപാടി വിവരങ്ങൾ
-            </a>
-            <a
-              href="#event-countdown"
-              className="transition-colors hover:text-[#F4F7F5] whitespace-nowrap shrink-0"
-            >
-              കൗണ്ട്ഡൗൺ
-            </a>
-          </nav>
 
           <button
             type="button"
@@ -321,7 +299,7 @@ export default function App() {
               <span>അൽ ജാമിഅ കാമ്പസ്</span>
             </div>
             <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#F4F7F5] sm:text-4xl">
-              ഞാനും പങ്കെടുക്കുന്നു — പ്രൊഫൈൽ പോസ്റ്റർ
+              ഞാനും പങ്കെടുക്കുന്നു - പ്രൊഫൈൽ ഫോട്ടോ
             </h1>
           </div>
         </section>
@@ -363,12 +341,18 @@ export default function App() {
           </div>
         </section>
 
-        {/* Minimal Event Program Details & 3-Step Guide */}
-        <EventDetails />
+        {/* Minimal Event Program Details */}
+        <EventDetails onOpenInstructions={() => setInstructionsOpen(true)} />
       </main>
 
-      {/* Standalone Event Countdown / Live Conference Status at the very bottom of the screen */}
+      {/* Compact static bottom countdown navbar */}
       <BottomCountdown />
+
+      {/* Instructions Popup Modal with OK button */}
+      <InstructionsModal
+        open={instructionsOpen}
+        onClose={() => setInstructionsOpen(false)}
+      />
 
       {/* Non-intrusive Malayalam toast confirmation */}
       {toastMessage && (
